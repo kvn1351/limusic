@@ -418,6 +418,11 @@
 					desc: t('settings.themes.now_playing_pill_hint'),
 					control: nowPlayingPillSwitch
 				})}
+				{@render row({
+					title: t('settings.themes.sidebar_discord'),
+					desc: t('settings.themes.sidebar_discord_hint'),
+					control: sidebarDiscordSwitch
+				})}
 			</div>
 		</section>
 
@@ -792,6 +797,10 @@
 {#snippet nowPlayingPillSwitch()}<Switch
 		checked={appearance.nowPlayingPill}
 		onCheckedChange={(on) => setAppearance({ nowPlayingPill: on })}
+	/>{/snippet}
+{#snippet sidebarDiscordSwitch()}<Switch
+		checked={appearance.sidebarDiscord}
+		onCheckedChange={(on) => setAppearance({ sidebarDiscord: on })}
 	/>{/snippet}
 {#snippet topbarIconSwitch()}<Switch
 		checked={appearance.topbarIcon}
