@@ -27,11 +27,11 @@
 			) {
 				return true;
 			}
-			if (el.scrollWidth > el.clientWidth + 1) {
+			if (el.scrollWidth > el.clientWidth + 4) {
 				const ox = getComputedStyle(el).overflowX;
 				if (ox === 'auto' || ox === 'scroll' || ox === 'overlay') {
-					if (deltaX < 0 && el.scrollLeft > 1) return true;
-					if (deltaX > 0 && el.scrollLeft + el.clientWidth < el.scrollWidth - 1) return true;
+					if (deltaX < 0 && el.scrollLeft > 2) return true;
+					if (deltaX > 0 && el.scrollLeft + el.clientWidth < el.scrollWidth - 2) return true;
 				}
 			}
 			el = el.parentElement;
@@ -83,9 +83,13 @@
 			if (res.direction) {
 				indicator = { direction: res.direction, progress: res.progress };
 				scheduleClear();
-			} else if (indicator) {
-				indicator = null;
-				clearTimeout(clearTimer);
+			} else {
+				if (indicator) indicator = null;
+				if (swipeState.phase !== 'idle') {
+					scheduleClear();
+				} else {
+					clearTimeout(clearTimer);
+				}
 			}
 		};
 
