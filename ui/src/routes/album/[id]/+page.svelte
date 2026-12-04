@@ -55,6 +55,7 @@
     import { t } from "$lib/i18n.svelte";
 
     let album = $state<AlbumPage | null>(null);
+    let coverEl = $state<HTMLImageElement | null>(null);
     let loading = $state(true);
     let error = $state<string | null>(null);
     let expanded = $state(false);
@@ -268,6 +269,7 @@
                 <!-- hasn't regenerated a newly-used spacing utility (would fall back to intrinsic size). -->
                 {#if album.thumbnail}
                     <img
+                        bind:this={coverEl}
                         src={thumb(album.thumbnail, 400)}
                         alt=""
                         style="width:7rem;height:7rem"
@@ -502,6 +504,7 @@
                         selectionKey={selection.visibleKeys[i]}
                         index={i}
                         hideThumb
+                        dragArtwork={coverEl}
                         columns={cols}
                         active={item.video_id === nowId}
                         onplay={() => playAll(i)}
