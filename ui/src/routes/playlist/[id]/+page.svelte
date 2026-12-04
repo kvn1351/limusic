@@ -49,7 +49,7 @@
 	import * as api from '$lib/api';
 	import { ON_REPEAT_ID } from '$lib/api';
 	import type { BrowseItem, PlaylistPage, SongItem } from '$lib/api';
-	import { dragScroll, PLAYLIST_ROW_MIME } from '$lib/dnd';
+	import { dragScroll, MULTIPLE_SONGS_MIME, PLAYLIST_ROW_MIME } from '$lib/dnd';
 	import { canDropAt, reorder, successorId } from '$lib/reorder';
 	import { getCached, putCached, invalidateCachedPrefix } from '$lib/pagecache';
 	import { thumb } from '$lib/thumb';
@@ -128,9 +128,10 @@
 		// A child's drag bubbles here too (the cover art is a native image drag), so check the row
 		// is reorderable at all, not just `draggable`: with a filter or a sort, `n` is not an index
 		// into `pl.items`.
-		if (!e.dataTransfer || !canReorder || moving || !shown[n]?.set_video_id) return;
+		if (e.defaultPrevented || !e.dataTransfer || e.dataTransfer.types.includes(MULTIPLE_SONGS_MIME) ||
+			!canReorder || moving || !shown[n]?.set_video_id) return;
 		e.dataTransfer.setData(PLAYLIST_ROW_MIME, String(n));
-		e.dataTransfer.effectAllowed = 'move';
+		e.dataTransfer.effectAllowed = 'copyMove';
 		dragFrom = n;
 	}
 

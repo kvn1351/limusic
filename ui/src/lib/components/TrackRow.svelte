@@ -27,6 +27,7 @@
 	import { currentLocale, t } from '$lib/i18n.svelte';
 	import { keyOf } from '$lib/shortcuts';
 	import type { TrackSelection } from '$lib/selection.svelte';
+	import { setDragSongs } from '$lib/dnd';
 	import { Checkbox } from './ui/checkbox';
 
 	let {
@@ -152,6 +153,50 @@
 		onplay();
 	}
 
+	function dragSongs(e: DragEvent) {
+		if (e.target !== e.currentTarget) return;
+		const batch = selectable && selected && selection!.count > 1;
+		if (batch && (selection!.pending || selection!.selectingAll)) {
+			e.preventDefault();
+			toast(selection!.pending
+				? t('selection.pending', { count: selection!.pending })
+				: t('common.loading'));
+			return;
+		}
+		const songs = batch ? selection!.songs : [song];
+		if (!e.dataTransfer) return;
+		const ghost = document.createElement('div');
+		ghost.className = 'pointer-events-none fixed left-0 top-0 z-[9999] flex w-56 items-center gap-2 rounded-lg border bg-card p-2 text-card-foreground shadow-lg';
+		const artwork = !hideThumb && e.currentTarget instanceof HTMLElement
+			? e.currentTarget.querySelector('img')
+			: null;
+		if (artwork) {
+			const image = artwork.cloneNode() as HTMLImageElement;
+			image.className = 'size-8 shrink-0 rounded object-cover';
+			ghost.append(image);
+		}
+		const text = document.createElement('div');
+		text.className = 'min-w-0 flex-1';
+		const title = document.createElement('div');
+		title.className = 'truncate text-xs font-medium';
+		title.textContent = song.title;
+		const artist = document.createElement('div');
+		artist.className = 'truncate text-xs text-muted-foreground';
+		artist.textContent = song.artists;
+		text.append(title, artist);
+		ghost.append(text);
+		if (songs.length > 1) {
+			const count = document.createElement('span');
+			count.className = 'shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs';
+			count.textContent = `+${songs.length - 1}`;
+			ghost.append(count);
+		}
+		document.body.append(ghost);
+		e.dataTransfer.setDragImage(ghost, 16, 24);
+		setTimeout(() => ghost.remove(), 0);
+		setDragSongs(e, songs, songs.some((s) => api.isLocalId(s.video_id)));
+	}
+
 	// Digits and colons, nothing else. A queue saved before the parser stopped reading a name with a
 	// colon in it ("Cast of EPIC: The Musical") as a length still holds those strings, and printing
 	// one here squeezes the title and artists down to nothing.
@@ -240,6 +285,8 @@
 	role="button"
 	tabindex="0"
 	data-ctx
+	draggable="true"
+	ondragstart={dragSongs}
 	onclick={clickRow}
 	onkeydown={onKey}
 	data-selection-key={selectionKey}

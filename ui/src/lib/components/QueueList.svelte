@@ -43,10 +43,10 @@
 	const canDrag = (i: number) => canReorder && i > playback.queue.currentIndex;
 
 	function onDragStart(e: DragEvent, i: number) {
-		if (!e.dataTransfer) return;
-		// Our own type, so a card dragged in from a page (`ITEM_MIME`) can't be read as a row index.
+		if (e.defaultPrevented || !e.dataTransfer || !canDrag(i)) return;
+		// Keep the song payload too: moving within the queue and copying to a playlist share a drag.
 		e.dataTransfer.setData(QUEUE_ROW_MIME, String(i));
-		e.dataTransfer.effectAllowed = 'move';
+		e.dataTransfer.effectAllowed = 'copyMove';
 		dragFrom = i;
 	}
 
