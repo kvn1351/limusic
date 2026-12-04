@@ -130,6 +130,7 @@ const TABLE: [SettingsTab, K | null, Row[]][] = [
 		'themes',
 		'settings.sections.player_view',
 		[
+			['settings.themes.translucent_chrome', 'settings.themes.translucent_chrome_hint'],
 			['settings.themes.classic_player', 'settings.themes.classic_player_hint'],
 			['settings.themes.cover_lyric', 'settings.themes.cover_lyric_hint'],
 			['settings.themes.cover_lyric_romanized', 'settings.themes.cover_lyric_romanized_hint'],
