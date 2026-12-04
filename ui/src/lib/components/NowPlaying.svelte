@@ -71,10 +71,14 @@
 	// `onLyrics` opens the lyrics panel, which +layout owns: the lyric line's click when untabbed.
 	let {
 		queueOpen,
+		lyricsVisible,
 		lyricsOpen,
 		onLyrics
-	}: { queueOpen: boolean; lyricsOpen: boolean; onLyrics: () => void } = $props();
+	}: { queueOpen: boolean; lyricsOpen: boolean; lyricsVisible: boolean; onLyrics: () => void } = $props();
 	const tabbed = $derived(appearance.tabbedPlayer);
+	const showCoverLyric = $derived(
+		appearance.coverLyric && !(tabbed ? np.tab === 'lyrics' : lyricsVisible)
+	);
 	// The two layouts (Settings > Appearance > Classic player layout). One component, so both
 	// share every behaviour below: the video hole, the backdrop click, the wheel volume, Esc. Only
 	// the markup differs. The new one is the default, the original is opt-in.
@@ -693,14 +697,14 @@
 							{@render picture()}
 						</div>
 
-						{#if appearance.coverLyric}<CoverLyric onopen={openLyrics} />{/if}
+						{#if showCoverLyric}<CoverLyric onopen={openLyrics} />{/if}
 
 						<!-- What's playing. Title, then artists a step smaller and dimmer, close under
 						     it. The title scales with the picture, so it reads as part of it rather
 						     than a caption. Without the lyric line it keeps the gap that line's closed
 						     slot plus this margin add up to. -->
 						<div
-							class="{appearance.coverLyric ? 'mt-3' : 'mt-6'} flex items-start gap-3"
+							class="{showCoverLyric ? 'mt-3' : 'mt-6'} flex items-start gap-3"
 						>
 							<div class="min-w-0 flex-1">
 								<h1
