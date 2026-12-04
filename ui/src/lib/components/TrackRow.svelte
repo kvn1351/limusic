@@ -35,6 +35,7 @@
 		index,
 		active = false,
 		hideThumb = false,
+		dragArtwork,
 		compact = false,
 		showPlayCount = false,
 		columns,
@@ -57,6 +58,8 @@
 		active?: boolean;
 		/** Hide the leading thumbnail (album track lists show a number, not a cover). */
 		hideThumb?: boolean;
+		/** Album pages hide row thumbnails; use their already-loaded cover for the drag preview. */
+		dragArtwork?: HTMLImageElement | null;
 		/**
 		 * Grid variant (home's Forgotten favourites): the duration joins the artist line instead of
 		 * claiming its own column, and a like heart sits next to the ⋯ — narrow columns have no room
@@ -164,9 +167,9 @@
 			return;
 		}
 		const songs = batch ? selection!.songs : [song];
-		const artwork = !hideThumb && e.currentTarget instanceof HTMLElement
-			? e.currentTarget.querySelector('img')
-			: null;
+		const artwork = hideThumb
+			? dragArtwork ?? null
+			: e.currentTarget instanceof HTMLElement ? e.currentTarget.querySelector('img') : null;
 		setSongDragImage(e, song, songs.length, artwork);
 		setDragSongs(e, songs, songs.some((s) => api.isLocalId(s.video_id)));
 	}

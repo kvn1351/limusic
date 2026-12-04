@@ -49,9 +49,24 @@ export function setSongDragImage(e: DragEvent, song: SongItem, count: number, ar
 	if (!e.dataTransfer) return;
 	const ghost = document.createElement('div');
 	ghost.className = 'pointer-events-none fixed left-0 top-0 z-[9999] flex w-56 items-center gap-2 rounded-lg border bg-card p-2 text-card-foreground shadow-lg';
-	if (artwork) {
-		const image = artwork.cloneNode() as HTMLImageElement;
-		image.className = 'size-8 shrink-0 rounded object-cover';
+	if (artwork?.complete && artwork.naturalWidth && artwork.naturalHeight) {
+		// A cloned lazy-loaded row image can still be blank when WebKit snapshots the drag image.
+		// Paint the already-decoded pixels synchronously; a tainted canvas is fine as we never read it.
+		const image = document.createElement('canvas');
+		image.width = image.height = 64;
+		image.className = 'size-8 shrink-0 rounded';
+		const side = Math.min(artwork.naturalWidth, artwork.naturalHeight);
+		image.getContext('2d')!.drawImage(
+			artwork,
+			(artwork.naturalWidth - side) / 2,
+			(artwork.naturalHeight - side) / 2,
+			side,
+			side,
+			0,
+			0,
+			64,
+			64
+		);
 		ghost.append(image);
 	}
 	const text = document.createElement('div');
