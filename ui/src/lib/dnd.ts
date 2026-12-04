@@ -44,6 +44,37 @@ export function setDragSongs(e: DragEvent, songs: SongItem[], hasLocal: boolean)
 	e.dataTransfer.effectAllowed = 'copyMove';
 }
 
+/** Render the same compact preview for a track row and the now-playing view. */
+export function setSongDragImage(e: DragEvent, song: SongItem, count: number, artwork: HTMLImageElement | null): void {
+	if (!e.dataTransfer) return;
+	const ghost = document.createElement('div');
+	ghost.className = 'pointer-events-none fixed left-0 top-0 z-[9999] flex w-56 items-center gap-2 rounded-lg border bg-card p-2 text-card-foreground shadow-lg';
+	if (artwork) {
+		const image = artwork.cloneNode() as HTMLImageElement;
+		image.className = 'size-8 shrink-0 rounded object-cover';
+		ghost.append(image);
+	}
+	const text = document.createElement('div');
+	text.className = 'min-w-0 flex-1';
+	const title = document.createElement('div');
+	title.className = 'truncate text-xs font-medium';
+	title.textContent = song.title;
+	const artist = document.createElement('div');
+	artist.className = 'truncate text-xs text-muted-foreground';
+	artist.textContent = song.artists;
+	text.append(title, artist);
+	ghost.append(text);
+	if (count > 1) {
+		const badge = document.createElement('span');
+		badge.className = 'shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs';
+		badge.textContent = `+${count - 1}`;
+		ghost.append(badge);
+	}
+	document.body.append(ghost);
+	e.dataTransfer.setDragImage(ghost, 16, 24);
+	setTimeout(() => ghost.remove(), 0);
+}
+
 export function getDragSongs(e: DragEvent): SongItem[] {
 	try {
 		const songs: unknown = JSON.parse(e.dataTransfer?.getData(SONGS_MIME) || 'null');

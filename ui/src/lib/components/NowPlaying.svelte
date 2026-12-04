@@ -53,6 +53,7 @@
 	import { typing } from '$lib/shortcuts';
 	import { appearance } from '$lib/theme.svelte';
 	import { t } from '$lib/i18n.svelte';
+	import { setDragSongs, setSongDragImage } from '$lib/dnd';
 	import { isMissingThumb, thumb } from '$lib/thumb';
 	import ArtistLine from './ArtistLine.svelte';
 	import QueueList from './QueueList.svelte';
@@ -248,6 +249,23 @@
 	const album = $derived(playback.now?.album ?? currentSong?.album);
 	const year = $derived(currentSong?.year);
 
+	function dragCurrentSong(e: DragEvent) {
+		const now = playback.now;
+		if (!now || !e.dataTransfer) return;
+		const song: api.SongItem = currentSong ?? {
+			video_id: now.videoId,
+			title: now.title,
+			artists: now.artists,
+			artist_id: now.artistId,
+			artist_runs: now.artistRuns,
+			thumbnail: now.thumbnail,
+			duration: now.duration,
+			album: now.album ?? undefined
+		};
+		setSongDragImage(e, song, 1, picBox?.querySelector('img') ?? null);
+		setDragSongs(e, [song], api.isLocalId(song.video_id));
+	}
+
 	// Pop the heart once on a like (not an unlike); the animation's end re-arms it.
 	let justLiked = $state(false);
 	function toggleLike() {
@@ -354,7 +372,7 @@
 
 <!-- Both layouts: the play/pause button over the picture, and the picture in it. -->
 {#snippet picture()}
-	<button type="button" onclick={toggle} aria-label={t('a11y.play_pause')} class="block w-full cursor-pointer" data-ctx-button>
+	<button type="button" onclick={toggle} aria-label={t('a11y.play_pause')} class="block w-full cursor-pointer" data-ctx-button draggable={!showVideo() && !!playback.now} ondragstart={dragCurrentSong}>
 		{#if flash}
 			<!-- No backdrop-blur: re-blurring the plate on every frame of the scale is what made this
 			     stutter on WebKitGTK. Transform and opacity only. -->
@@ -710,6 +728,8 @@
 								<h1
 									class="font-heading leading-[1.15] font-bold tracking-tight [overflow-wrap:anywhere]"
 									style="font-size:clamp(1.25rem, var(--side) * 0.06, 2rem)"
+									draggable={!!playback.now}
+									ondragstart={dragCurrentSong}
 									title={playback.now?.title}
 								>
 									{#if albumId}
