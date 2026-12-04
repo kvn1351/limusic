@@ -6,7 +6,8 @@
 // Prints "ok" and exits 0, or throws on the first broken invariant. The rAF loop around this needs
 // a DOM and gets verified by dragging something; the arithmetic that decides which way and how hard
 // does not, and getting a sign wrong scrolls away from the thing you're aiming at.
-import { edgeVelocity } from './dnd.ts';
+import { edgeVelocity, getDragSongs, LOCAL_SONG_MIME, MULTIPLE_SONGS_MIME, setDragSongs, SONGS_MIME } from './dnd.ts';
+import type { SongItem } from './api.ts';
 
 function ok(cond: boolean, what: string): void {
 	if (!cond) throw new Error(`FAIL: ${what}`);
@@ -41,5 +42,24 @@ ok(v(BOTTOM - 48) === 900, 'half into the bottom zone is half speed');
 // A container shorter than two edge zones still resolves to one direction rather than NaN or a
 // fight between the two branches (the top wins — it's the one home's drop target lives at).
 ok(edgeVelocity(150, 100, 200) < 0, 'a short container still picks a direction');
+
+// Song payloads coexist with reorder payloads; markers are readable during dragover.
+const data = new Map<string, string>();
+const transfer = {
+	effectAllowed: '',
+	setData(type: string, value: string) { data.set(type, value); },
+	getData(type: string) { return data.get(type) ?? ''; }
+};
+const event = { dataTransfer: transfer } as unknown as DragEvent;
+const songs = [{ video_id: 'first', title: 'First' }, { video_id: 'local', title: 'Local' }] as SongItem[];
+setDragSongs(event, songs, true);
+ok(transfer.effectAllowed === 'copyMove', 'song drag supports both copying and reordering');
+ok(data.has(SONGS_MIME) && data.has(LOCAL_SONG_MIME) && data.has(MULTIPLE_SONGS_MIME), 'bulk local drag exposes markers');
+ok(getDragSongs(event).map((s) => s.video_id).join(',') === 'first,local', 'bulk drag retains song order');
+data.set(SONGS_MIME, 'not json');
+ok(getDragSongs(event).length === 0, 'malformed payload is ignored');
+data.clear();
+setDragSongs(event, [songs[0]], false);
+ok(!data.has(LOCAL_SONG_MIME) && !data.has(MULTIPLE_SONGS_MIME), 'single remote song has no local or bulk marker');
 
 console.log('ok');

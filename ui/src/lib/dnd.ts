@@ -1,13 +1,17 @@
 // Drag payload for BrowseItems: any card is a drag source, the home Shortcuts grid is the drop
 // target. One custom MIME type so a drop zone can recognise our drags during `dragover`, where the
 // spec forbids reading the data itself — only the type list is visible until the drop lands.
-import type { BrowseItem } from './api';
+import type { BrowseItem, SongItem } from './api';
 
 export const ITEM_MIME = 'application/x-limusic-item';
 /** A queue row being dragged to a new position (`QueueList`), carrying its queue index. */
 export const QUEUE_ROW_MIME = 'application/x-limusic-queue-row';
 /** A playlist row being dragged to a new position (playlist page). */
 export const PLAYLIST_ROW_MIME = 'application/x-limusic-playlist-row';
+/** Songs being copied to a sidebar playlist; markers remain readable during dragover. */
+export const SONGS_MIME = 'application/x-limusic-songs';
+export const LOCAL_SONG_MIME = 'application/x-limusic-local-song';
+export const MULTIPLE_SONGS_MIME = 'application/x-limusic-multiple-songs';
 /** A home section being reordered in the Edit home panel (`HomeLayoutDialog`). */
 export const SECTION_ROW_MIME = 'application/x-limusic-section-row';
 /** A lyrics provider being reordered in Settings (`LyricsSourcesSettings`). */
@@ -29,6 +33,26 @@ export function getDragItem(e: DragEvent): BrowseItem | null {
 		return typeof item?.id === 'string' && typeof item?.title === 'string' ? item : null;
 	} catch {
 		return null; // not JSON — some other app's drag claiming our type
+	}
+}
+
+export function setDragSongs(e: DragEvent, songs: SongItem[], hasLocal: boolean): void {
+	if (!e.dataTransfer) return;
+	e.dataTransfer.setData(SONGS_MIME, JSON.stringify(songs));
+	if (hasLocal) e.dataTransfer.setData(LOCAL_SONG_MIME, '1');
+	if (songs.length > 1) e.dataTransfer.setData(MULTIPLE_SONGS_MIME, '1');
+	e.dataTransfer.effectAllowed = 'copyMove';
+}
+
+export function getDragSongs(e: DragEvent): SongItem[] {
+	try {
+		const songs: unknown = JSON.parse(e.dataTransfer?.getData(SONGS_MIME) || 'null');
+		return Array.isArray(songs) && songs.length > 0 &&
+			songs.every((song) => typeof song?.video_id === 'string')
+			? songs
+			: [];
+	} catch {
+		return [];
 	}
 }
 
@@ -71,7 +95,7 @@ export function edgeVelocity(y: number, top: number, bottom: number): number {
  * drag inside its own nested event loop, which starves the animation frame callback badly enough
  * that a per-frame step crawls. Distance per *second* is what has to stay constant here.
  */
-export function dragScroll(el: HTMLElement, mime: string = ITEM_MIME) {
+export function dragScroll(el: HTMLElement, mime: string = ITEM_MIME, withinX = false) {
 	let y: number | null = null;
 	let timer: ReturnType<typeof setInterval> | undefined;
 	let last = 0;
@@ -97,6 +121,10 @@ export function dragScroll(el: HTMLElement, mime: string = ITEM_MIME) {
 
 	function over(e: DragEvent) {
 		if (!e.dataTransfer?.types.includes(mime)) return; // a file, a link, or someone else's drag
+		if (withinX) {
+			const box = el.getBoundingClientRect();
+			if (e.clientX < box.left || e.clientX > box.right) return stop();
+		}
 		y = e.clientY;
 		lastOver = performance.now();
 		if (timer === undefined) {

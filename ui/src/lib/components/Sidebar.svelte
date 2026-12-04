@@ -31,13 +31,16 @@
 	import { playItem } from '$lib/browse';
 	import { toggleMode } from 'mode-watcher';
 	import { Button } from '$lib/components/ui/button';
-	import { DISCORD_URL, ON_REPEAT_ID, isLocalPlaylist, openExternal, togglePause, type BrowseItem } from '$lib/api';
+	import { DISCORD_URL, LIKED_MUSIC_ID, ON_REPEAT_ID, isLocalPlaylist, openExternal, togglePause, type BrowseItem } from '$lib/api';
 	import { thumb } from '$lib/thumb';
+	import { dragScroll, getDragSongs, LOCAL_SONG_MIME, SONGS_MIME } from '$lib/dnd';
 	import PlaylistMenu from './PlaylistMenu.svelte';
 	import {
 		library,
+		addSongsToPlaylist,
 		personal,
 		playback,
+		savedIn,
 		ui,
 		openNewPlaylist,
 		setSidebarCollapsed,
@@ -112,6 +115,33 @@
 			: item.kind === 'artist'
 				? `/artist/${encodeURIComponent(item.id)}`
 				: `/playlist/${encodeURIComponent(item.id)}`;
+
+	let dropPlaylist = $state<string | null>(null);
+	function acceptsSongs(e: DragEvent, item: BrowseItem): boolean {
+		const types = e.dataTransfer?.types;
+		return !!types?.includes(SONGS_MIME) && item.kind === 'playlist' &&
+			item.id !== ON_REPEAT_ID && item.id !== LIKED_MUSIC_ID &&
+			!savedIn.readOnly.includes(item.id) && !ui.addPending &&
+			(!types.includes(LOCAL_SONG_MIME) || isLocalPlaylist(item.id));
+	}
+	function dragOverPlaylist(e: DragEvent, item: BrowseItem) {
+		if (!acceptsSongs(e, item)) return;
+		e.preventDefault();
+		e.dataTransfer!.dropEffect = 'copy';
+		dropPlaylist = item.id;
+	}
+	function leavePlaylist(e: DragEvent, id: string) {
+		if (!(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node | null) && dropPlaylist === id)
+			dropPlaylist = null;
+	}
+	function dropOnPlaylist(e: DragEvent, item: BrowseItem) {
+		dropPlaylist = null;
+		if (!acceptsSongs(e, item)) return;
+		e.preventDefault();
+		e.stopPropagation();
+		const songs = getDragSongs(e);
+		if (songs.length) void addSongsToPlaylist(item, songs);
+	}
 
 	// Account lives in the titlebar now — see AccountMenu.svelte.
 
@@ -206,6 +236,8 @@
 		}
 	}
 </script>
+
+<svelte:window ondragend={() => (dropPlaylist = null)} ondrop={() => (dropPlaylist = null)} />
 
 <aside
 	bind:this={asideEl}
@@ -341,7 +373,7 @@
 		<!-- `relative z-0` gives the list its own stacking context, which keeps its scrollbar on
 		     screen. Without it, the ⋯ button fading in on a hovered row blanks the thumb on WebKitGTK
 		     for as long as the fade runs (#420, same bug as #343). -->
-		<div class="min-h-0 flex-1 overflow-y-auto relative z-0">
+		<div class="min-h-0 flex-1 overflow-y-auto relative z-0" {@attach (el) => dragScroll(el, SONGS_MIME, true)}>
 			{#each playlists as pl, i (pl.id)}
 				{@const current = playingFrom === pl.id}
 				<!-- One element per row: `animate:flip` takes the only child of a keyed each. -->
@@ -350,12 +382,19 @@
 					     <button> inside an <a> is invalid HTML. pr-9 keeps the title clear of the ⋯ that
 					     overlays the row on hover. The link takes its hover from the row so the highlight
 					     stays while the pointer is on either button. -->
-					<div class="group/row relative" data-ctx>
+					<div
+						role="presentation"
+						class="group/row relative rounded-lg {dropPlaylist === pl.id ? 'ring-1 ring-inset ring-sidebar-foreground/30' : ''}"
+						data-ctx
+						ondragover={(e) => dragOverPlaylist(e, pl)}
+						ondragleave={(e) => leavePlaylist(e, pl.id)}
+						ondrop={(e) => dropOnPlaylist(e, pl)}
+					>
 						<a
 							href={playlistHref(pl)}
 							title={pl.title}
 							data-nav-item
-							class="flex items-center gap-2.5 rounded-lg py-1.5 pl-2 pr-9 transition-colors group-hover/row:bg-sidebar-accent/50"
+							class="flex items-center gap-2.5 rounded-lg py-1.5 pl-2 pr-9 transition-colors {dropPlaylist === pl.id ? '' : 'group-hover/row:bg-sidebar-accent/50'}"
 						>
 							<div
 								class="relative h-10 w-10 shrink-0 overflow-hidden bg-muted {pl.kind === 'artist'
