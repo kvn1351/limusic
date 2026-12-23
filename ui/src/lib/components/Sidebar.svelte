@@ -242,11 +242,13 @@
 <aside
 	bind:this={asideEl}
 	data-nav-rail
+	data-collapsed={collapsed ? '' : undefined}
 	class="relative flex h-full w-16 shrink-0 flex-col border-r bg-sidebar p-3 text-sidebar-foreground {wide(
 		'lg:w-[var(--sidebar-w)]'
 	)}"
 >
-	<div class="flex items-center justify-center px-1 py-2 {wide('lg:justify-between lg:gap-1')}">
+	<div data-nav-top class="contents">
+	<div data-nav-header class="flex items-center justify-center px-1 py-2 {wide('lg:justify-between lg:gap-1')}">
 		<span class="hidden min-w-0 truncate font-heading text-lg font-bold tracking-tight {wide('lg:block')}">Limusic</span>
 		<!-- Column on the 64px rail (below lg or collapsed — two buttons don't fit side by side), a row only when wide (#886). -->
 		<div class="flex shrink-0 flex-col items-center gap-1 {wide('lg:flex-row lg:gap-0.5')}">
@@ -362,6 +364,7 @@
 			{/if}
 		</button>
 	{/if}
+	</div>
 
 	<!-- Playlists. Hidden on the icon rail (needs labels; matches YTM's collapsed rail). flex-1 lets
 	     the list fill the space and scroll. Always there, signed out included: a playlist can be

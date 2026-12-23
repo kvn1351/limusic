@@ -322,4 +322,51 @@
 	.mock.theme-material .play {
 		border-radius: calc(var(--radius) * var(--k) * 1.1);
 	}
+	.mock.theme-spotify {
+		background: var(--sp-canvas);
+	}
+	.mock.theme-spotify .body {
+		gap: 0.45em;
+		padding: 0.45em 0.45em 0;
+		background: var(--sp-canvas);
+	}
+	.mock.theme-spotify .side {
+		border-right-color: transparent;
+		border-radius: calc(var(--radius) * var(--k));
+		background: var(--sidebar);
+	}
+	.mock.theme-spotify .main {
+		border-radius: calc(var(--radius) * var(--k));
+		background: var(--background);
+	}
+	.mock.theme-spotify .nav.on {
+		background: transparent;
+		position: relative;
+	}
+	.mock.theme-spotify .nav.on::before {
+		content: '';
+		display: block;
+		width: 85%;
+		height: 0.7em;
+		margin-top: 0.35em;
+		border-radius: 999px;
+		background: var(--foreground);
+	}
+	.mock.theme-spotify .card {
+		border-color: transparent;
+		background: var(--card);
+	}
+	.mock.theme-spotify .bar {
+		border-top-color: transparent;
+		background: var(--sp-canvas);
+	}
+	.mock.theme-spotify .track {
+		background: var(--sp-track-bg);
+	}
+	.mock.theme-spotify .fill {
+		background: var(--sp-track-fill);
+	}
+	.mock.theme-spotify .play {
+		background: var(--sp-play-bg);
+	}
 </style>

@@ -36,7 +36,8 @@ export type ThemeId =
 	| 'neon'
 	| 'breeze'
 	| 'amoled'
-	| 'material';
+	| 'material'
+	| 'spotify';
 
 // `color` is just the picker swatch.
 type Theme = { id: ThemeId; label: string; color: string };
@@ -49,7 +50,8 @@ export const THEMES: Theme[] = [
 	{ id: 'neon', label: 'Neon', color: 'oklch(0.6726 0.2904 341.4084)' },
 	{ id: 'breeze', label: 'Breeze', color: 'oklch(0.7227 0.1920 149.5793)' },
 	{ id: 'amoled', label: 'AMOLED', color: 'oklch(0 0 0)' },
-	{ id: 'material', label: 'Material You', color: 'oklch(0.4955 0.1305 293.7091)' }
+	{ id: 'material', label: 'Material You', color: 'oklch(0.4955 0.1305 293.7091)' },
+	{ id: 'spotify', label: 'Spotify', color: 'oklch(0.7793 0.2032 148.35)' }
 ];
 
 // A removed accent preset falls back to the default palette, carrying its colour over as a custom

@@ -403,6 +403,7 @@
 		     chips, not centred on the row: an overflowing chip row reserves 4px under itself for the
 		     scrollbar, which put the button below them. -mt-px splits the outline's 2px. -->
 		<button
+			data-chip-edit
 			onclick={() => (editing = true)}
 			title={chipRow ? t('home.edit_home') : undefined}
 			aria-label={chipRow ? t('home.edit_home') : undefined}
@@ -418,9 +419,18 @@
 				<div class="rail flex gap-2 overflow-x-auto">
 					<!-- An explicit "All" is the way out of a filter. Clicking the active chip again also
 					     clears it, but nobody discovers that, and nothing else on screen says you're filtered. -->
-					<button onclick={() => load(null)} class={chipClass(!selected)}>{t('common.all')}</button>
+					<button
+						data-chip
+						data-chip-active={!selected ? '' : undefined}
+						onclick={() => load(null)}
+						class={chipClass(!selected)}
+					>
+						{t('common.all')}
+					</button>
 					{#each chips as chip (chip.params)}
 						<button
+							data-chip
+							data-chip-active={selected === chip.params ? '' : undefined}
 							onclick={() => load(selected === chip.params ? null : chip.params)}
 							class={chipClass(selected === chip.params)}
 						>

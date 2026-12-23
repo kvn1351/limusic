@@ -470,6 +470,8 @@
 {#snippet tabs()}
 	<div
 		bind:this={tabsEl}
+		data-np-tabs
+		data-np-big={big ? '' : undefined}
 		style={!big ? `--right-sidebar-w:${ui.rightSidebarWidth}px` : undefined}
 		class="relative flex min-h-0 flex-col {big
 			? 'flex-1'
@@ -618,6 +620,7 @@
 	onpointerup={(e) => (releasedKeep = keeps(e.target))}
 	onclick={onBackdropClick}
 	data-np-view
+	style={stage && tabbed && !big ? `--right-sidebar-w:${ui.rightSidebarWidth}px` : undefined}
 	class="absolute top-0 -bottom-px left-16 right-0 z-20 flex overflow-hidden inert:bg-background {video.hole
 		? ''
 		: 'bg-background'} {stage ? '' : 'justify-center px-4 py-4 sm:px-6 sm:py-6 lg:px-10'} {ui.sidebarCollapsed
@@ -641,25 +644,27 @@
 		     Not while a video plays. The video fills the view on its own, and on Linux everything
 		     around mpv's picture is painted by +layout, so a layer here would cover the picture. -->
 		{#if appearance.artworkBackground && !showVideo()}
-			{#if room.wash}
-				{#key room.wash}
-					<!-- Stretched to the view rather than cropped to it: at this blur nobody can see
-					     the square has been stretched, and `cover` would throw away a third of its
-					     colour. -->
-					<div
-						transition:fade={{ duration: 700 }}
-						style="background-image:url({room.wash});background-size:100% 100%;{room.washVars}"
-						class="pointer-events-none absolute inset-0 opacity-[min(0.4,var(--wash-light))] dark:opacity-[min(0.5,var(--wash-dark))]"
-					></div>
-				{/key}
-			{/if}
-			<div
-				class="pointer-events-none absolute -inset-[15%]"
-				style="background-image:{room.mesh}"
-			></div>
-			<div
-				class="pointer-events-none absolute inset-0 bg-[radial-gradient(100%_95%_at_35%_42%,transparent_25%,var(--background)_100%)]"
-			></div>
+			<div data-np-backdrop class="pointer-events-none absolute inset-0 overflow-hidden">
+				{#if room.wash}
+					{#key room.wash}
+						<!-- Stretched to the view rather than cropped to it: at this blur nobody can see
+						     the square has been stretched, and `cover` would throw away a third of its
+						     colour. -->
+						<div
+							transition:fade={{ duration: 700 }}
+							style="background-image:url({room.wash});background-size:100% 100%;{room.washVars}"
+							class="pointer-events-none absolute inset-0 opacity-[min(0.4,var(--wash-light))] dark:opacity-[min(0.5,var(--wash-dark))]"
+						></div>
+					{/key}
+				{/if}
+				<div
+					class="pointer-events-none absolute -inset-[15%]"
+					style="background-image:{room.mesh}"
+				></div>
+				<div
+					class="pointer-events-none absolute inset-0 bg-[radial-gradient(100%_95%_at_35%_42%,transparent_25%,var(--background)_100%)]"
+				></div>
+			</div>
 		{/if}
 
 		<!-- The stage: the picture and what's playing. Untabbed there is no column beside it, so it
@@ -667,6 +672,7 @@
 		     the picture (-z-10) stays above the room instead of sinking under it. -->
 		{#if !big}
 			<section
+				data-np-stage
 				class="relative z-0 min-w-0 flex-1 flex-col px-6 pt-4 pb-6 lg:px-10 {tabbed
 					? 'hidden md:flex'
 					: 'flex'}"

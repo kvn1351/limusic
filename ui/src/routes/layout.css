@@ -1005,6 +1005,510 @@
 	border-radius: 0.875rem;
 }
 
+/* --- Spotify desktop theme ---
+   Modeled on Spotify's Encore desktop chrome: pure black outer frame (#000000) with floating
+   rounded charcoal panels (#121212) for the sidebar, main view and side panels, elevated #181818
+   cards (#282828 on hover), Spotify green (#1ed760) accents with black foreground, a white circle
+   play button and white-to-green hover seek/volume bars, and borderless pill filter chips. */
+.theme-spotify {
+	--sp-canvas: oklch(0.935 0 0);
+	--sp-hover: oklch(0 0 0 / 6%);
+	--sp-pill-bg: oklch(0 0 0 / 7%);
+	--sp-pill-hover: oklch(0 0 0 / 12%);
+	--sp-play-bg: oklch(0.1822 0 0);
+	--sp-play-fg: oklch(1 0 0);
+	--sp-track-fill: oklch(0.1822 0 0);
+	--sp-track-bg: oklch(0 0 0 / 16%);
+	--sp-thumb: oklch(0.1822 0 0);
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.1822 0 0);
+	--card: oklch(0.968 0 0);
+	--card-foreground: oklch(0.1822 0 0);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.1822 0 0);
+	--primary: oklch(0.695 0.193 148.8);
+	--primary-foreground: oklch(1 0 0);
+	--secondary: oklch(0.925 0 0);
+	--secondary-foreground: oklch(0.1822 0 0);
+	--muted: oklch(0.94 0 0);
+	--muted-foreground: oklch(0.46 0 0);
+	--accent: oklch(0.90 0 0);
+	--accent-foreground: oklch(0.1822 0 0);
+	--destructive: oklch(0.577 0.228 24.5);
+	--border: oklch(0 0 0 / 8%);
+	--input: oklch(0.94 0 0);
+	--ring: oklch(0.695 0.193 148.8);
+	--chart-1: oklch(0.695 0.193 148.8);
+	--chart-2: oklch(0.64 0.16 155);
+	--chart-3: oklch(0.56 0.13 162);
+	--chart-4: oklch(0.48 0.10 170);
+	--chart-5: oklch(0.40 0.07 175);
+	--sidebar: oklch(1 0 0);
+	--sidebar-foreground: oklch(0.1822 0 0);
+	--sidebar-primary: oklch(0.695 0.193 148.8);
+	--sidebar-primary-foreground: oklch(1 0 0);
+	--sidebar-accent: oklch(0.925 0 0);
+	--sidebar-accent-foreground: oklch(0.1822 0 0);
+	--sidebar-border: oklch(0 0 0 / 8%);
+	--sidebar-ring: oklch(0.695 0.193 148.8);
+	--radius: 0.5rem;
+	--font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-heading: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-serif: ui-serif, Georgia, serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--shadow-2xs: 0 2px 4px rgb(0 0 0 / 0.06);
+	--shadow-xs: 0 4px 8px rgb(0 0 0 / 0.08);
+	--shadow-sm: 0 6px 12px rgb(0 0 0 / 0.10);
+	--shadow-md: 0 8px 18px rgb(0 0 0 / 0.14);
+	--shadow-lg: 0 12px 24px rgb(0 0 0 / 0.18);
+	--shadow-xl: 0 16px 32px rgb(0 0 0 / 0.24);
+	--shadow-2xl: 0 24px 48px rgb(0 0 0 / 0.32);
+}
+
+.dark.theme-spotify {
+	--sp-canvas: oklch(0 0 0);
+	--sp-hover: oklch(1 0 0 / 7%);
+	--sp-pill-bg: oklch(1 0 0 / 8%);
+	--sp-pill-hover: oklch(1 0 0 / 15%);
+	--sp-play-bg: oklch(1 0 0);
+	--sp-play-fg: oklch(0 0 0);
+	--sp-track-fill: oklch(1 0 0);
+	--sp-track-bg: oklch(1 0 0 / 26%);
+	--sp-thumb: oklch(1 0 0);
+	--background: oklch(0.1822 0 0);
+	--foreground: oklch(1 0 0);
+	--card: oklch(0.209 0 0);
+	--card-foreground: oklch(1 0 0);
+	--popover: oklch(0.2768 0 0);
+	--popover-foreground: oklch(1 0 0);
+	--primary: oklch(0.7793 0.2032 148.35);
+	--primary-foreground: oklch(0 0 0);
+	--secondary: oklch(0.2768 0 0);
+	--secondary-foreground: oklch(1 0 0);
+	--muted: oklch(0.256 0 0);
+	--muted-foreground: oklch(0.7668 0 0);
+	--accent: oklch(0.345 0 0);
+	--accent-foreground: oklch(1 0 0);
+	--destructive: oklch(0.652 0.214 23.8);
+	--border: oklch(1 0 0 / 8%);
+	--input: oklch(0.256 0 0);
+	--ring: oklch(0.7793 0.2032 148.35);
+	--chart-1: oklch(0.7793 0.2032 148.35);
+	--chart-2: oklch(0.71 0.175 152);
+	--chart-3: oklch(0.62 0.145 158);
+	--chart-4: oklch(0.52 0.115 164);
+	--chart-5: oklch(0.42 0.085 170);
+	--sidebar: oklch(0.1822 0 0);
+	--sidebar-foreground: oklch(1 0 0);
+	--sidebar-primary: oklch(0.7793 0.2032 148.35);
+	--sidebar-primary-foreground: oklch(0 0 0);
+	--sidebar-accent: oklch(0.2768 0 0);
+	--sidebar-accent-foreground: oklch(1 0 0);
+	--sidebar-border: oklch(1 0 0 / 8%);
+	--sidebar-ring: oklch(0.7793 0.2032 148.35);
+	--shadow-2xs: 0 2px 4px rgb(0 0 0 / 0.28);
+	--shadow-xs: 0 4px 8px rgb(0 0 0 / 0.36);
+	--shadow-sm: 0 6px 12px rgb(0 0 0 / 0.42);
+	--shadow-md: 0 8px 20px rgb(0 0 0 / 0.48);
+	--shadow-lg: 0 14px 28px rgb(0 0 0 / 0.56);
+	--shadow-xl: 0 18px 36px rgb(0 0 0 / 0.64);
+	--shadow-2xl: 0 24px 52px rgb(0 0 0 / 0.72);
+}
+
+/* Floating charcoal panes on pure black canvas (always opaque #000000 gaps so macOS translucent
+   vibrancy never leaks bright grey stripes between the bento cards). */
+.theme-spotify [data-app-shell]:not([data-video-hole]),
+.theme-spotify [data-app-shell][data-translucent-chrome]:not([data-video-hole]) {
+	background: var(--sp-canvas);
+}
+.theme-spotify header[data-tauri-drag-region] {
+	background: var(--sp-canvas);
+	border-bottom-color: transparent;
+}
+.theme-spotify header[data-tauri-drag-region] button:not([data-window-control]) {
+	border-radius: 9999px;
+}
+.theme-spotify [data-app-body] {
+	gap: 8px;
+	padding: 0 8px;
+}
+/* Spotify's two-card left sidebar: top navigation card + bottom playlists library card. */
+.theme-spotify [data-nav-rail],
+.theme-spotify [data-app-shell][data-translucent-chrome] [data-nav-rail] {
+	background: transparent;
+	border-right-color: transparent;
+	border-radius: 0;
+	padding: 0;
+	gap: 8px;
+}
+.theme-spotify [data-nav-rail] > [data-nav-top] {
+	display: flex;
+	flex-direction: column;
+	background: var(--sidebar);
+	border-radius: var(--radius);
+	padding: 0.625rem 0.625rem 0.75rem;
+}
+.theme-spotify [data-nav-rail] [data-nav-header] {
+	padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+}
+.theme-spotify [data-nav-rail] [data-nav-header] [data-slot='button'] {
+	width: 1.75rem;
+	height: 1.75rem;
+}
+.theme-spotify [data-nav-rail][data-collapsed] [data-nav-header] {
+	padding: 0.25rem 0;
+}
+.theme-spotify [data-nav-rail][data-collapsed] > [data-nav-top] {
+	flex: 1;
+}
+@media (max-width: 1023.98px) {
+	.theme-spotify [data-nav-rail] > [data-nav-top] {
+		flex: 1;
+	}
+}
+.theme-spotify [data-nav-rail] > [data-nav-playlists] {
+	margin-top: 0;
+	border-top-width: 0;
+	background: var(--sidebar);
+	border-radius: var(--radius);
+	padding: 0.75rem 0.5rem 0.5rem;
+}
+.theme-spotify [data-nav-rail] > [role='separator'] {
+	right: -8px;
+	width: 8px;
+}
+.theme-spotify [data-app-main] {
+	background: var(--background);
+	border-radius: var(--radius);
+}
+/* Align the now-playing overlay cleanly over [data-app-main] inside the padded bento body. */
+.theme-spotify [data-np-view] {
+	margin-left: 16px;
+	margin-right: 8px;
+	border-radius: var(--radius);
+}
+/* When Now Playing shows its tabbed side column (Queue / Lyrics / Comments), split the stage and
+   the right column into two independent 4-corner-rounded #121212 Spotify cards with an 8px black
+   bento gap between them. */
+@media (min-width: 768px) {
+	.theme-spotify [data-np-view]:has([data-np-tabs]:not([data-np-big])) {
+		background: var(--sp-canvas);
+		gap: 8px;
+		border-radius: 0;
+	}
+	.theme-spotify [data-np-view]:has([data-np-tabs]:not([data-np-big])) [data-np-stage] {
+		border-radius: var(--radius);
+		overflow: hidden;
+	}
+	.theme-spotify [data-np-view]:has([data-np-tabs]:not([data-np-big])) [data-np-backdrop] {
+		background: var(--background);
+		right: calc(min(var(--right-sidebar-w, 22rem), 22rem) + 8px);
+		border-radius: var(--radius);
+	}
+	.theme-spotify [data-np-tabs]:not([data-np-big]) {
+		background: var(--sidebar);
+		border-left-color: transparent;
+		border-radius: var(--radius);
+		overflow: hidden;
+	}
+	.theme-spotify [data-np-tabs]:not([data-np-big]) > [role='separator'] {
+		left: -8px;
+		width: 8px;
+	}
+}
+@media (min-width: 1280px) {
+	.theme-spotify [data-np-view]:has([data-np-tabs]:not([data-np-big])) [data-np-backdrop] {
+		right: calc(min(var(--right-sidebar-w, 26rem), 26rem) + 8px);
+	}
+}
+.theme-spotify [data-side-panel] {
+	background: var(--sidebar);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	margin-right: 8px;
+	box-shadow: var(--shadow-xl);
+}
+@media (min-width: 1024px) {
+	.theme-spotify [data-app-body]:has([data-side-panel]) [data-np-view] {
+		margin-right: 16px;
+	}
+}
+.theme-spotify [data-side-panel] > [data-side-panel-header] {
+	border-bottom-color: var(--border);
+}
+
+/* Sidebar: clean Spotify nav (bold white active item, no vertical bar, pill "+ New Playlist"). */
+.theme-spotify [data-nav-rail] nav a,
+.theme-spotify [data-nav-rail] nav button {
+	border-radius: 0.375rem;
+	font-weight: 600;
+	color: var(--muted-foreground);
+}
+.theme-spotify [data-nav-rail] nav a:hover,
+.theme-spotify [data-nav-rail] nav button:hover {
+	background: transparent;
+	color: var(--foreground);
+}
+.theme-spotify [data-nav-rail] nav a[data-nav-active] {
+	background: transparent;
+	color: var(--foreground);
+	font-weight: 700;
+}
+.theme-spotify [data-nav-rail] nav a[data-nav-active]:hover {
+	background: var(--sp-hover);
+}
+.theme-spotify [data-nav-rail] nav a [data-nav-indicator] {
+	display: none;
+}
+.theme-spotify [data-nav-playlists] > [data-slot='button'] {
+	width: calc(100% - 0.5rem);
+	margin-inline: 0.25rem;
+	background: var(--sp-pill-bg);
+	color: var(--foreground);
+	border-color: transparent;
+	border-radius: 9999px;
+	font-weight: 600;
+}
+.theme-spotify [data-nav-playlists] > [data-slot='button']:hover {
+	background: var(--sp-pill-hover);
+}
+.theme-spotify [data-nav-rail] a[data-nav-item] {
+	border-radius: 0.375rem;
+}
+
+/* Player bar: pure black strip, crisp white circle play button, green active dots, Spotify sliders. */
+.theme-spotify [data-player-bar],
+.theme-spotify [data-app-shell][data-translucent-chrome] [data-player-bar] {
+	background: var(--sp-canvas);
+	border-top-color: transparent;
+}
+.theme-spotify [data-player-bar] [data-player-art] {
+	border-radius: 0.25rem;
+}
+.theme-spotify [data-player-bar] [data-play-button] {
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 9999px;
+	background: var(--sp-play-bg);
+	color: var(--sp-play-fg);
+	transition: transform 120ms ease, opacity 120ms ease;
+}
+.theme-spotify [data-player-bar] [data-play-button]:hover {
+	background: var(--sp-play-bg);
+	transform: scale(1.06);
+}
+.theme-spotify [data-player-bar] [data-play-button]:active {
+	transform: scale(0.96);
+}
+.theme-spotify [data-player-bar] [data-slot='button']:not([data-play-button]) {
+	position: relative;
+	border-radius: 9999px;
+}
+.theme-spotify [data-player-bar] [data-slot='button'][aria-pressed='true'],
+.theme-spotify [data-player-bar] [data-slot='button'][data-variant='secondary'] {
+	background: transparent;
+	color: var(--primary);
+}
+.theme-spotify [data-player-bar] [data-slot='button'][aria-pressed='true']:hover,
+.theme-spotify [data-player-bar] [data-slot='button'][data-variant='secondary']:hover {
+	background: var(--sp-hover);
+	color: var(--primary);
+}
+.theme-spotify [data-player-bar] [data-slot='button'][aria-pressed='true'] svg,
+.theme-spotify [data-player-bar] [data-slot='button'][data-variant='secondary'] svg {
+	color: var(--primary);
+}
+.theme-spotify [data-player-bar] [data-slot='button'][aria-pressed='true']::after,
+.theme-spotify [data-player-bar] [data-slot='button'][data-variant='secondary']::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	bottom: 1px;
+	width: 4px;
+	height: 4px;
+	transform: translateX(-50%);
+	border-radius: 9999px;
+	background: var(--primary);
+}
+
+/* Spotify seek & volume bars: white track at rest, turns Spotify green + white thumb on hover/drag. */
+.theme-spotify input[type='range'].range:not(.on-art)::-webkit-slider-runnable-track {
+	height: 4px;
+	border-radius: 9999px;
+	background: linear-gradient(
+		to right,
+		var(--sp-track-fill) var(--pct, 0%),
+		var(--sp-track-bg) var(--pct, 0%)
+	);
+}
+.theme-spotify input[type='range'].range:not(.on-art):hover::-webkit-slider-runnable-track,
+.theme-spotify input[type='range'].range:not(.on-art):active::-webkit-slider-runnable-track,
+.theme-spotify input[type='range'].range:not(.on-art):focus-visible::-webkit-slider-runnable-track {
+	background: linear-gradient(
+		to right,
+		var(--primary) var(--pct, 0%),
+		var(--sp-track-bg) var(--pct, 0%)
+	);
+}
+.theme-spotify input[type='range'].range.on-art::-webkit-slider-runnable-track {
+	background: linear-gradient(
+		to right,
+		rgb(255 255 255) var(--pct, 0%),
+		rgb(255 255 255 / 0.32) var(--pct, 0%)
+	);
+}
+.theme-spotify input[type='range'].range.on-art:hover::-webkit-slider-runnable-track,
+.theme-spotify input[type='range'].range.on-art:active::-webkit-slider-runnable-track {
+	background: linear-gradient(
+		to right,
+		var(--primary) var(--pct, 0%),
+		rgb(255 255 255 / 0.32) var(--pct, 0%)
+	);
+}
+.theme-spotify input[type='range'].range::-webkit-slider-thumb {
+	width: 12px;
+	height: 12px;
+	margin-top: -4px;
+	border-radius: 9999px;
+	background: var(--sp-thumb);
+	box-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+}
+
+/* Home filter chips: crisp white active pill with black text, dark translucent inactive pills. */
+.theme-spotify [data-chip],
+.theme-spotify [data-chip-edit] {
+	background: var(--sp-pill-bg);
+	color: var(--foreground);
+	border-color: transparent;
+}
+.theme-spotify [data-chip]:hover,
+.theme-spotify [data-chip-edit]:hover {
+	background: var(--sp-pill-hover);
+}
+.theme-spotify [data-chip][data-chip-active] {
+	background: var(--sp-play-bg);
+	color: var(--sp-play-fg);
+	font-weight: 600;
+}
+.theme-spotify [data-chip][data-chip-active]:hover {
+	background: var(--sp-play-bg);
+	opacity: 0.92;
+}
+
+/* Shortcuts quick-access tiles, cards & iconic green floating card play buttons. */
+.theme-spotify [data-grid] [data-pick] > [data-pick-tile] {
+	border-radius: 0.375rem;
+	background: var(--sp-pill-bg);
+}
+.theme-spotify [data-grid] [data-pick] > [data-pick-tile]:hover {
+	background: var(--sp-pill-hover);
+}
+.theme-spotify [data-media-card] {
+	border-radius: var(--radius);
+	background: var(--card);
+}
+.theme-spotify [data-media-card]:hover {
+	background: var(--secondary);
+}
+.theme-spotify [data-card-play] {
+	border-radius: 9999px;
+	background: var(--primary);
+	color: var(--primary-foreground);
+	box-shadow: 0 8px 16px rgb(0 0 0 / 0.45);
+	transition: opacity 180ms ease-out, transform 140ms ease, filter 140ms ease;
+}
+.theme-spotify [data-card-play]:hover {
+	transform: scale(1.06);
+	filter: brightness(1.08);
+}
+.theme-spotify [data-card-play]:active {
+	transform: scale(0.96);
+}
+.theme-spotify [role='button'][data-ctx] {
+	border-radius: 0.375rem;
+}
+.theme-spotify [role='button'][data-ctx]:hover {
+	background: var(--sp-hover);
+}
+
+/* Buttons, switches, dialogs, popovers & inputs in Spotify's flat elevated style. */
+.theme-spotify [data-slot='button'] {
+	border-radius: 9999px;
+	font-weight: 600;
+}
+.theme-spotify [data-slot='button'][data-variant='default']:not([data-play-button]) {
+	background: var(--primary);
+	color: var(--primary-foreground);
+}
+.theme-spotify [data-slot='button'][data-variant='default']:not([data-play-button]):hover {
+	filter: brightness(1.07);
+}
+.theme-spotify [data-slot='switch'][data-state='unchecked'] {
+	background: oklch(0.42 0 0);
+	border-color: transparent;
+}
+.theme-spotify:not(.dark) [data-slot='switch'][data-state='unchecked'] {
+	background: oklch(0.80 0 0);
+}
+.theme-spotify [data-slot='switch'][data-state='checked'] {
+	background: var(--primary);
+	border-color: transparent;
+}
+.theme-spotify [data-slot='switch'] [data-slot='switch-thumb'] {
+	background: oklch(1 0 0);
+}
+.theme-spotify [data-slot='dialog-content'] {
+	border-radius: 0.75rem;
+	background: var(--card);
+	border-color: var(--border);
+	box-shadow: var(--shadow-2xl);
+}
+.theme-spotify [data-settings-nav] {
+	background: var(--background);
+	border-right-color: var(--border);
+}
+.theme-spotify [data-settings-nav] button {
+	border-radius: 0.375rem;
+}
+.theme-spotify [data-settings-nav] button[aria-current='true'] {
+	background: var(--secondary);
+	color: var(--foreground);
+	box-shadow: none;
+	--tw-ring-shadow: 0 0 #0000;
+}
+.theme-spotify [data-slot='dialog-content'] section > [data-settings-card] {
+	border-radius: var(--radius);
+	border-color: var(--border);
+	background: var(--background);
+}
+.theme-spotify [data-settings-aside] {
+	background: var(--background);
+	border-color: var(--border);
+}
+.theme-spotify [data-slot='popover-content'],
+.theme-spotify [data-slot='select-content'] {
+	border-radius: 0.5rem;
+	background: var(--popover);
+	border-color: var(--border);
+	box-shadow: var(--shadow-xl);
+}
+.theme-spotify [data-slot='input'] {
+	background: var(--muted);
+	border-color: transparent;
+}
+.theme-spotify [data-slot='input']:hover {
+	background: var(--secondary);
+}
+.theme-spotify [data-slot='input']:focus-visible {
+	border-color: var(--foreground);
+	box-shadow: 0 0 0 1px var(--foreground);
+}
+.theme-spotify button[data-theater-play] {
+	border-radius: 9999px;
+	background: var(--sp-play-bg);
+	color: var(--sp-play-fg);
+}
+
 
 /* The blurred cover behind a hero (HomeHero, NowPlaying, the album and library headers), on its
    own compositing layer. Put it on the element that holds the blurred image *and* the gradient
