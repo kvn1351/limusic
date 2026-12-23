@@ -41,6 +41,7 @@
 		wheelVolume
 	} from '$lib/player.svelte';
 	import { thumb } from '$lib/thumb';
+	import { setDragSongs, setSongDragImage } from '$lib/dnd';
 	import { appearance } from '$lib/theme.svelte';
 	import ArtistLine from './ArtistLine.svelte';
 	import M3SeekWave from './M3SeekWave.svelte';
@@ -127,6 +128,25 @@
 		currentSong && !api.isLocalId(currentSong.video_id) ? currentSong.album_id : undefined
 	);
 
+	let nowBox = $state<HTMLElement | null>(null);
+
+	function dragCurrentSong(e: DragEvent) {
+		const now = playback.now;
+		if (!now || !e.dataTransfer) return;
+		const song: api.SongItem = currentSong ?? {
+			video_id: now.videoId,
+			title: now.title,
+			artists: now.artists,
+			artist_id: now.artistId,
+			artist_runs: now.artistRuns,
+			thumbnail: now.thumbnail,
+			duration: now.duration,
+			album: now.album ?? undefined
+		};
+		setSongDragImage(e, song, 1, nowBox?.querySelector<HTMLImageElement>('img[data-player-art]') ?? null);
+		setDragSongs(e, [song], api.isLocalId(song.video_id));
+	}
+
 	// Seek: while dragging, hold a local value so incoming mpv position ticks can't yank the thumb
 	// back under the pointer; only invoke the (expensive) seek on release.
 	let seekDrag = $state<number | null>(null);
@@ -185,12 +205,19 @@
 	<!-- Now playing. data-ctx: right-clicking the cover or the title opens the ⋮ menu for the track
 	     that's playing (not the buttons beside them — those keep their own meaning). -->
 	<div class="flex min-w-0 flex-1 items-center gap-3" data-ctx>
+		<div
+			bind:this={nowBox}
+			class="flex min-w-0 items-center gap-3"
+			draggable={!!playback.now}
+			ondragstart={dragCurrentSong}
+		>
 		{#key playback.now?.videoId}
 			{#if playback.now?.thumbnail}
 				<img
 					data-player-art
 					src={thumb(playback.now.thumbnail, 120)}
 					alt=""
+					draggable="false"
 					style="max-width:none"
 					class="h-12 w-12 shrink-0 rounded-lg object-cover"
 					in:fade={{ duration: 250 }}
@@ -251,6 +278,7 @@
 				marquee
 				class="block max-w-full text-xs text-muted-foreground"
 			/>
+		</div>
 		</div>
 		{#if playback.now}
 			<div class="flex items-center">
