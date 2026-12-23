@@ -1174,8 +1174,8 @@
 	padding: 0.75rem 0.5rem 0.5rem;
 }
 .theme-spotify [data-nav-rail] > [role='separator'] {
-	right: -8px;
-	width: 8px;
+	right: -10px;
+	width: 12px;
 }
 .theme-spotify [data-app-main] {
 	background: var(--background);
@@ -1206,14 +1206,19 @@
 		border-radius: var(--radius);
 	}
 	.theme-spotify [data-np-tabs]:not([data-np-big]) {
+		z-index: 10;
 		background: var(--sidebar);
 		border-left-color: transparent;
 		border-radius: var(--radius);
+	}
+	.theme-spotify [data-np-tabs]:not([data-np-big]) > [data-slot='tabs'] {
+		border-radius: inherit;
 		overflow: hidden;
 	}
 	.theme-spotify [data-np-tabs]:not([data-np-big]) > [role='separator'] {
-		left: -8px;
-		width: 8px;
+		left: -10px;
+		width: 12px;
+		z-index: 30;
 	}
 }
 @media (min-width: 1280px) {
@@ -1227,6 +1232,11 @@
 	border-radius: var(--radius);
 	margin-right: 8px;
 	box-shadow: var(--shadow-xl);
+}
+.theme-spotify [data-side-panel] > [role='separator'] {
+	left: -6px;
+	width: 12px;
+	z-index: 30;
 }
 @media (min-width: 1024px) {
 	.theme-spotify [data-app-body]:has([data-side-panel]) [data-np-view] {
